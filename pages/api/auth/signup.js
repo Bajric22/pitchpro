@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Email and password (min 6 chars) required' })
   }
   try {
-    const user = createUser(email, password)
+    const user = await createUser(email, password)
     const token = signToken(user)
     setTokenCookie(res, token)
     res.status(200).json({ user: { id: user.id, email: user.email, plan: user.plan, proposalsUsed: user.proposalsUsed, proposalsLimit: user.proposalsLimit } })
